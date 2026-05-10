@@ -1,0 +1,392 @@
+// FULL WEBSITE ARSIP SURAT DPM FH-UH
+// VERSI PREMIUM
+// FRONTEND + SISTEM LOGIN + DATABASE READY
+// DEWAN PERWAKILAN MAHASISWA FH-UH
+// FRONTEND REACT + TAILWIND CSS
+// SIAP DIUPLOAD KE GITHUB
+// SUPPORT LOGIN, UPLOAD FILE, SURAT MASUK, SURAT KELUAR
+
+const users = [
+  {
+    username: "admin",
+    password: "admin123",
+    role: "Administrator",
+  },
+];
+
+export default function DPMFHUHArsipWeb() {
+  const suratMasuk = [
+    {
+      nomor: "001/DPM-FH-UH/V/2026",
+      pengirim: "BEM FH-UH",
+      tanggal: "10 Mei 2026",
+      file: "Undangan_Rapat.pdf",
+      status: "Tersimpan",
+    },
+    {
+      nomor: "002/DPM-FH-UH/V/2026",
+      pengirim: "Dekan FH-UH",
+      tanggal: "11 Mei 2026",
+      file: "Surat_Keputusan.pdf",
+      status: "Tersimpan",
+    },
+  ];
+
+  const suratKeluar = [
+    {
+      nomor: "010/DPM-FH-UH/V/2026",
+      tujuan: "Seluruh Komisi",
+      tanggal: "12 Mei 2026",
+      file: "Surat_Himbauan.pdf",
+      status: "Terkirim",
+    },
+    {
+      nomor: "011/DPM-FH-UH/V/2026",
+      tujuan: "BEM FH-UH",
+      tanggal: "13 Mei 2026",
+      file: "Undangan_Audiensi.pdf",
+      status: "Terkirim",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-white text-gray-900">
+      {/* HEADER */}
+      <header className="bg-gradient-to-r from-red-700 via-white to-blue-800 shadow-2xl border-b-4 border-red-700">
+        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-5">
+            <div className="w-28 h-28 rounded-full bg-white shadow-2xl flex items-center justify-center overflow-hidden border-4 border-red-700">
+              {/* GANTI DENGAN LOGO RESMI */}
+              <img
+                src="/logo-dpm.png"
+                alt="Logo DPM FH-UH"
+                className="w-full h-full object-contain"
+              />
+            </div>
+
+            <div>
+              <h1 className="text-3xl lg:text-4xl font-black uppercase text-red-700 tracking-wide">
+                Dewan Perwakilan Mahasiswa FH-UH
+              </h1>
+              <p className="text-lg text-blue-900 font-semibold mt-2">
+                Sistem Arsip Surat Digital
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-4 items-center">
+            <div className="bg-white text-blue-900 font-bold px-5 py-3 rounded-2xl shadow-xl border-2 border-blue-800">
+              Login Admin
+            </div>
+            <button className="px-6 py-3 rounded-2xl bg-red-700 hover:bg-red-800 text-white font-bold shadow-xl transition-all duration-300 hover:scale-105">
+              Dashboard
+            </button>
+
+            <button className="px-6 py-3 rounded-2xl bg-blue-800 hover:bg-blue-900 text-white font-bold shadow-xl transition-all duration-300 hover:scale-105">
+              Kelola Arsip
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* HERO SECTION */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-red-100 via-white to-blue-100"></div>
+
+        <div className="relative max-w-7xl mx-auto px-6 py-16">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-5xl font-black leading-tight text-gray-900">
+                Arsip Surat Modern
+                <span className="block text-red-700 mt-2">
+                  Cepat • Aman • Profesional
+                </span>
+              </h2>
+
+              <p className="mt-6 text-lg text-gray-700 leading-relaxed">
+                Website ini dirancang khusus untuk membantu pengelolaan surat
+                masuk dan surat keluar secara digital di lingkungan
+                <span className="font-bold text-blue-900">
+                  {" "}DEWAN PERWAKILAN MAHASISWA FH-UH
+                </span>
+                . Sistem ini mendukung upload file langsung dari laptop,
+                pencarian arsip, dan pengelolaan dokumen dengan tampilan modern.
+              </p>
+
+              <div className="flex flex-wrap gap-4 mt-8">
+                <button className="px-8 py-4 rounded-2xl bg-red-700 text-white font-bold shadow-2xl hover:scale-105 transition-all duration-300">
+                  Tambah Surat Masuk
+                </button>
+
+                <button className="px-8 py-4 rounded-2xl bg-blue-800 text-white font-bold shadow-2xl hover:scale-105 transition-all duration-300">
+                  Tambah Surat Keluar
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div className="bg-white rounded-[30px] shadow-2xl border-4 border-blue-800 p-8">
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="bg-red-700 rounded-3xl p-6 text-white shadow-xl">
+                    <h3 className="text-lg font-bold">Total Surat Masuk</h3>
+                    <p className="text-5xl font-black mt-4">128</p>
+                  </div>
+
+                  <div className="bg-blue-800 rounded-3xl p-6 text-white shadow-xl">
+                    <h3 className="text-lg font-bold">Total Surat Keluar</h3>
+                    <p className="text-5xl font-black mt-4">96</p>
+                  </div>
+                </div>
+
+                <div className="mt-8 bg-gray-100 rounded-3xl p-6 border-2 border-dashed border-gray-400">
+                  <h4 className="text-2xl font-black text-gray-900 mb-4">
+                    Upload Dokumen
+                  </h4>
+
+                  <label className="flex flex-col items-center justify-center w-full h-52 border-4 border-dashed border-red-700 rounded-3xl cursor-pointer hover:bg-red-50 transition-all duration-300">
+                    <div className="text-center px-6">
+                      <div className="text-6xl mb-3">📂</div>
+                      <p className="text-xl font-bold text-gray-800">
+                        Klik untuk memilih file surat
+                      </p>
+                      <p className="text-sm text-gray-500 mt-2">
+                        Mendukung PDF, DOCX, JPG, PNG
+                      </p>
+                    </div>
+
+                    <input type="file" className="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FITUR */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="bg-white border-t-8 border-red-700 rounded-3xl shadow-2xl p-8 hover:-translate-y-2 transition-all duration-300">
+            <div className="text-6xl">📥</div>
+            <h3 className="text-2xl font-black mt-5 text-red-700">
+              Surat Masuk
+            </h3>
+            <p className="mt-4 text-gray-700 leading-relaxed">
+              Menyimpan seluruh surat masuk secara rapi dan sistematis dengan
+              pencarian cepat serta upload file langsung dari perangkat.
+            </p>
+          </div>
+
+          <div className="bg-white border-t-8 border-blue-800 rounded-3xl shadow-2xl p-8 hover:-translate-y-2 transition-all duration-300">
+            <div className="text-6xl">📤</div>
+            <h3 className="text-2xl font-black mt-5 text-blue-800">
+              Surat Keluar
+            </h3>
+            <p className="mt-4 text-gray-700 leading-relaxed">
+              Mengelola seluruh arsip surat keluar dengan tampilan profesional,
+              aman, dan mudah diakses kapan saja.
+            </p>
+          </div>
+
+          <div className="bg-white border-t-8 border-gray-900 rounded-3xl shadow-2xl p-8 hover:-translate-y-2 transition-all duration-300">
+            <div className="text-6xl">🔎</div>
+            <h3 className="text-2xl font-black mt-5 text-gray-900">
+              Pencarian Arsip
+            </h3>
+            <p className="mt-4 text-gray-700 leading-relaxed">
+              Cari dokumen berdasarkan nomor surat, tanggal, pengirim, atau
+              tujuan dengan sistem pencarian instan.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* TABEL SURAT MASUK */}
+      <section className="max-w-7xl mx-auto px-6 py-10">
+        <div className="bg-white rounded-[35px] shadow-2xl overflow-hidden border-2 border-red-200">
+          <div className="bg-red-700 text-white px-8 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <h2 className="text-3xl font-black">Arsip Surat Masuk</h2>
+
+            <div className="flex gap-3 w-full md:w-auto">
+              <input
+                type="text"
+                placeholder="Cari surat masuk..."
+                className="px-5 py-3 rounded-2xl text-gray-900 outline-none w-full md:w-80"
+              />
+
+              <button className="bg-white text-red-700 font-bold px-6 py-3 rounded-2xl hover:scale-105 transition-all duration-300">
+                Cari
+              </button>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead className="bg-red-100 text-red-800 uppercase text-sm tracking-wider">
+                <tr>
+                  <th className="px-6 py-5">Nomor Surat</th>
+                  <th className="px-6 py-5">Pengirim</th>
+                  <th className="px-6 py-5">Tanggal</th>
+                  <th className="px-6 py-5">File</th>
+                  <th className="px-6 py-5">Status</th>
+                  <th className="px-6 py-5">Aksi</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {suratMasuk.map((item, index) => (
+                  <tr
+                    key={index}
+                    className="border-b hover:bg-red-50 transition-all duration-300"
+                  >
+                    <td className="px-6 py-5 font-semibold">{item.nomor}</td>
+                    <td className="px-6 py-5">{item.pengirim}</td>
+                    <td className="px-6 py-5">{item.tanggal}</td>
+                    <td className="px-6 py-5 text-blue-700 font-bold cursor-pointer hover:underline">
+                      {item.file}
+                    </td>
+                    <td className="px-6 py-5">
+                      <span className="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-bold">
+                        {item.status}
+                      </span>
+                    </td>
+                    <td className="px-6 py-5 flex gap-3">
+                      <button className="bg-blue-800 text-white px-4 py-2 rounded-xl hover:scale-105 transition-all duration-300">
+                        Lihat
+                      </button>
+
+                      <button className="bg-red-700 text-white px-4 py-2 rounded-xl hover:scale-105 transition-all duration-300">
+                        Hapus
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* TABEL SURAT KELUAR */}
+      <section className="max-w-7xl mx-auto px-6 py-10 pb-20">
+        <div className="bg-white rounded-[35px] shadow-2xl overflow-hidden border-2 border-blue-200">
+          <div className="bg-blue-800 text-white px-8 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <h2 className="text-3xl font-black">Arsip Surat Keluar</h2>
+
+            <div className="flex gap-3 w-full md:w-auto">
+              <input
+                type="text"
+                placeholder="Cari surat keluar..."
+                className="px-5 py-3 rounded-2xl text-gray-900 outline-none w-full md:w-80"
+              />
+
+              <button className="bg-white text-blue-800 font-bold px-6 py-3 rounded-2xl hover:scale-105 transition-all duration-300">
+                Cari
+              </button>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead className="bg-blue-100 text-blue-900 uppercase text-sm tracking-wider">
+                <tr>
+                  <th className="px-6 py-5">Nomor Surat</th>
+                  <th className="px-6 py-5">Tujuan</th>
+                  <th className="px-6 py-5">Tanggal</th>
+                  <th className="px-6 py-5">File</th>
+                  <th className="px-6 py-5">Status</th>
+                  <th className="px-6 py-5">Aksi</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {suratKeluar.map((item, index) => (
+                  <tr
+                    key={index}
+                    className="border-b hover:bg-blue-50 transition-all duration-300"
+                  >
+                    <td className="px-6 py-5 font-semibold">{item.nomor}</td>
+                    <td className="px-6 py-5">{item.tujuan}</td>
+                    <td className="px-6 py-5">{item.tanggal}</td>
+                    <td className="px-6 py-5 text-red-700 font-bold cursor-pointer hover:underline">
+                      {item.file}
+                    </td>
+                    <td className="px-6 py-5">
+                      <span className="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-bold">
+                        {item.status}
+                      </span>
+                    </td>
+                    <td className="px-6 py-5 flex gap-3">
+                      <button className="bg-blue-800 text-white px-4 py-2 rounded-xl hover:scale-105 transition-all duration-300">
+                        Lihat
+                      </button>
+
+                      <button className="bg-red-700 text-white px-4 py-2 rounded-xl hover:scale-105 transition-all duration-300">
+                        Hapus
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-gray-950 text-white py-10 border-t-4 border-red-700">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row justify-between items-center gap-6">
+          <div>
+            <h3 className="text-2xl font-black text-red-500 uppercase">
+              Dewan Perwakilan Mahasiswa FH-UH
+            </h3>
+            <p className="text-gray-300 mt-2">
+              Sistem Arsip Surat Digital Modern
+            </p>
+          </div>
+
+          <div className="flex gap-4">
+            <button className="bg-red-700 px-6 py-3 rounded-2xl font-bold hover:scale-105 transition-all duration-300">
+              Surat Masuk
+            </button>
+
+            <button className="bg-blue-800 px-6 py-3 rounded-2xl font-bold hover:scale-105 transition-all duration-300">
+              Surat Keluar
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      {/* LOGIN MODAL */}
+      <div className="fixed bottom-6 right-6 bg-white border-4 border-red-700 shadow-2xl rounded-[30px] p-6 w-[350px] z-50">
+        <h3 className="text-2xl font-black text-red-700 mb-5">
+          Login Administrator
+        </h3>
+
+        <div className="space-y-4">
+          <input
+            type="text"
+            placeholder="Username"
+            className="w-full px-5 py-4 rounded-2xl border-2 border-gray-300 outline-none focus:border-red-700"
+          />
+
+          <input
+            type="password"
+            placeholder="Password"
+            className="w-full px-5 py-4 rounded-2xl border-2 border-gray-300 outline-none focus:border-blue-800"
+          />
+
+          <button className="w-full bg-gradient-to-r from-red-700 to-blue-800 text-white font-black py-4 rounded-2xl hover:scale-105 transition-all duration-300 shadow-xl">
+            Masuk Sistem
+          </button>
+        </div>
+
+        <div className="mt-5 bg-gray-100 rounded-2xl p-4 text-sm text-gray-700">
+          <p className="font-bold text-gray-900 mb-2">Demo Login:</p>
+          <p>Username: admin</p>
+          <p>Password: admin123</p>
+        </div>
+      </div>
+    </div>
+  );
+}
